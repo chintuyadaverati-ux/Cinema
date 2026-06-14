@@ -1,0 +1,28 @@
+table Calendar
+	lineageTag: 1c803834-6bd2-4544-bf44-f5a55a26985e
+
+	column Date
+		formatString: General Date
+		lineageTag: cf0adb9e-0d0b-4b49-9d63-ff215f15a28e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: c1523da0-f207-4eec-bcb4-02ac00c2d12e
+			defaultHierarchy: LocalDateTable_2ca91b0d-a4bd-4ba6-a24a-73b63bdf52c4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				CALENDAR(
+				MIN(Ticket_Bookings[Booking_Date]),
+				MAX(Ticket_Bookings[Booking_Date])
+				)
+
+	annotation PBI_Id = f5b77766e2d94d2097d04cbb141c32eb
+

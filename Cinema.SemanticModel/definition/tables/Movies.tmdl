@@ -1,0 +1,86 @@
+table Movies
+	lineageTag: d6a19ba5-fb36-464a-bc1d-74418ee6947b
+
+	column Movie_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: c3c8fcd1-1a0f-40a3-9436-d63a62ba7f8d
+		summarizeBy: none
+		sourceColumn: Movie_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Movie_Name
+		dataType: string
+		lineageTag: e06b6eeb-285f-4a01-a4dd-b2122ff8d3ff
+		summarizeBy: none
+		sourceColumn: Movie_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genre
+		dataType: string
+		lineageTag: c0ef7ab5-9282-4935-ab64-cf5853017c2c
+		summarizeBy: none
+		sourceColumn: Genre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Language
+		dataType: string
+		lineageTag: d579095d-fbb3-4130-a1de-3606d953af9f
+		summarizeBy: none
+		sourceColumn: Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duration_Minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: b94abd62-9c2e-4726-b99d-7fb42cbc34dc
+		summarizeBy: none
+		sourceColumn: Duration_Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rating
+		dataType: double
+		lineageTag: 29ea6f1d-b58e-4c87-acd8-6d6d9cf037a7
+		summarizeBy: none
+		sourceColumn: Rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Movies = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\chintuyadav\Downloads\Cinema_Theater_Management_Workbook.xlsx"), null, true),
+				    Movies_Sheet = Source{[Item="Movies",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Movies_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Movie_ID", Int64.Type}, {"Movie_Name", type text}, {"Genre", type text}, {"Language", type text}, {"Duration_Minutes", Int64.Type}, {"Rating", type number}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type"),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Blank Rows","Movie_1","Nenu Local",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Movie_2","Laugh Out Loud",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Movie_3","Love Beyond Time",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","Movie_4","Shadow Strike",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","Movie_5","Aditya 2099",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","Movie_6","Premalo Padithe",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","Movie_7","Jeevana Gamanam",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","Movie_8","Oka Kutumbam",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","Movie_9","Bhayankara Ratri",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8","Nenu Local0","Oka Kutumbam",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9","Oka Kutumbam","Rudra Sena",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10","Nenu Local1","Arundhati Nilayam",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value12" = Table.ReplaceValue(#"Replaced Value11","Nenu Local2","Rahasyam",Replacer.ReplaceText,{"Movie_Name"}),
+				    #"Replaced Value13" = Table.ReplaceValue(#"Replaced Value12","Nenu Local3","Ninnu Kori",Replacer.ReplaceText,{"Movie_Name"})
+				in
+				    #"Replaced Value13"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

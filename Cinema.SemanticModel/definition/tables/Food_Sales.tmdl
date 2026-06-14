@@ -1,0 +1,77 @@
+table Food_Sales
+	lineageTag: 5de65a6c-354d-4c3f-bd18-b07ba390191f
+
+	measure 'Food Revenue' = sum(Food_Sales[Amount])
+		formatString: 0
+		lineageTag: a98d5a39-dce2-4339-9a4f-5d7f079f5c67
+
+	column Sale_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: e2584645-6810-487e-95f4-c5f7a750f3fd
+		summarizeBy: count
+		sourceColumn: Sale_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d033c51-764f-4c30-ba63-fb29fe2bb0dd
+		summarizeBy: none
+		sourceColumn: Booking_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Food_Item
+		dataType: string
+		lineageTag: 01999805-205f-4ffb-abbf-a16102a74c40
+		summarizeBy: none
+		sourceColumn: Food_Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 3715562f-bc00-4432-8cd2-b8e9409d5d29
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_Price
+		dataType: int64
+		formatString: 0
+		lineageTag: dfafd9db-aee2-4b9c-a1db-01f5d997db54
+		summarizeBy: sum
+		sourceColumn: Unit_Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 873424d8-c053-413e-96d7-3313bdf6ff88
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Food_Sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\chintuyadav\Downloads\Cinema_Theater_Management_Workbook.xlsx"), null, true),
+				    Food_Sales_Sheet = Source{[Item="Food_Sales",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Food_Sales_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Sale_ID", Int64.Type}, {"Booking_ID", Int64.Type}, {"Food_Item", type text}, {"Quantity", Int64.Type}, {"Unit_Price", Int64.Type}, {"Amount", Int64.Type}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type"),
+				    #"Removed Duplicates1" = Table.Distinct(#"Removed Duplicates")
+				in
+				    #"Removed Duplicates1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

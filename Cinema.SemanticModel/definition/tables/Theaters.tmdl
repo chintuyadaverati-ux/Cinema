@@ -1,0 +1,76 @@
+table Theaters
+	lineageTag: ba97bfb5-f614-45eb-a383-05d56566110c
+
+	column Theater_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9578027b-9c66-4f8e-a0ae-6e504bfa188b
+		summarizeBy: none
+		sourceColumn: Theater_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Theater_Name
+		dataType: string
+		lineageTag: 0254f64a-cb69-4f7e-8b7d-793f495b5f0e
+		summarizeBy: none
+		sourceColumn: Theater_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: c8b0e2a8-aaaa-40a8-9a86-f9e1787fc9f0
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Screens
+		dataType: int64
+		formatString: 0
+		lineageTag: 184f82cc-5994-4eec-9788-c1ef806ea8ff
+		summarizeBy: none
+		sourceColumn: Total_Screens
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Theaters = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\chintuyadav\Downloads\Cinema_Theater_Management_Workbook.xlsx"), null, true),
+				    Theaters_Sheet = Source{[Item="Theaters",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Theaters_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Theater_ID", Int64.Type}, {"Theater_Name", type text}, {"City", type text}, {"Total_Screens", Int64.Type}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type"),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Blank Rows","Theater_1","Aero Hub",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Theater_2","Sri Ganga",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Theater_3","Malleshwari",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","Malleshwari","PVR Cinemas",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","Theater_4","Luxe Cinemas",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Replaced Value4","Theater_5","Sathyam Cinemas",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","Theater_6","AGS Cinemas",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","Theater_7","",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","","INOX, Nehru Place",Replacer.ReplaceValue,{"Theater_Name"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8","Theater_8","Maison PVR, Jio World Drive",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9","Theater_9","PVR ICON, Oberoi Mall",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10","Aero Hub0","Eros IMAX",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value12" = Table.ReplaceValue(#"Replaced Value11","Aero Hub1","Rohini Silver Screens",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value13" = Table.ReplaceValue(#"Replaced Value12","Aero Hub2","PVR ICON",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value14" = Table.ReplaceValue(#"Replaced Value13","Aero Hub3","Shivaji cinemas",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value15" = Table.ReplaceValue(#"Replaced Value14","Aero Hub4","Tej Palace Cinemas",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value16" = Table.ReplaceValue(#"Replaced Value15","Aero Hub5","Mayajaal Cinemas ",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value17" = Table.ReplaceValue(#"Replaced Value16","Aero Hub6","Sangam Cinemas",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value18" = Table.ReplaceValue(#"Replaced Value17","Aero Hub7","Udhayam Multiplex",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value19" = Table.ReplaceValue(#"Replaced Value18","Aero Hub8","AMB Cinemas",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value20" = Table.ReplaceValue(#"Replaced Value19","Aero Hub9","Devi Cinemas",Replacer.ReplaceText,{"Theater_Name"}),
+				    #"Replaced Value21" = Table.ReplaceValue(#"Replaced Value20","Sri Ganga0","Alakeya Cinemas",Replacer.ReplaceText,{"Theater_Name"})
+				in
+				    #"Replaced Value21"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

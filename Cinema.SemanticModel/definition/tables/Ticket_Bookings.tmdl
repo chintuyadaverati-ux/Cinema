@@ -1,0 +1,159 @@
+table Ticket_Bookings
+	lineageTag: f5af9b97-294d-4683-be43-14e152683aeb
+
+	measure 'Total Revenue' = ```
+			sum(Ticket_Bookings[Total Amount]) 
+			```
+		formatString: 0
+		lineageTag: 5716d0d9-d3b1-46f5-bd54-1b3d7724baf5
+
+	measure 'Total ticket sold' = sum(Ticket_Bookings[Tickets_Count])
+		formatString: 0
+		lineageTag: 2e2708df-fb5f-465d-b252-ce00b1f32e53
+
+	measure 'Avg ticket price' = AVERAGE(Ticket_Bookings[Ticket Price])
+		lineageTag: 608f74e7-35e2-49a2-a8d5-5d67e379deb7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Calendar =
+			CALENDAR(MIN(Ticket_Bookings[Booking_Date]),MAX(Ticket_Bookings[Booking_Date])
+			)
+		formatString: General Date
+		lineageTag: 2170499c-7c0d-44e8-90e7-5c439d65b09f
+
+	measure 'Weekend Revenue' = CALCULATE([Total Revenue],Ticket_Bookings[Booking_Date] = "Weekend")
+		formatString: 0
+		lineageTag: 8d6a7db5-a222-4b35-ab7d-b2e87fd58b3a
+
+	column Booking_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e02e74e-73e8-4b74-8552-87f04efd826c
+		summarizeBy: none
+		sourceColumn: Booking_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f861a32-dcf9-4c24-a0f4-b5bf0d6a7a0d
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Movie_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: a98beca2-13cb-48d5-a750-0607d103601d
+		summarizeBy: none
+		sourceColumn: Movie_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Theater_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: fd177d12-352d-40bd-802d-68e052f59b4e
+		summarizeBy: none
+		sourceColumn: Theater_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Show_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 54e0c78b-1ec7-44da-bdbf-82e554ada891
+		summarizeBy: none
+		sourceColumn: Show_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: af24b630-bb38-4b68-9f3c-ea361090d873
+		summarizeBy: none
+		sourceColumn: Booking_Date
+
+		variation Variation
+			isDefault
+			relationship: 23aabef9-d775-4d05-8a34-6b3b3bd7940a
+			defaultHierarchy: LocalDateTable_35576543-5273-46c8-96c6-c9f9ea04cc89.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tickets_Count
+		dataType: int64
+		formatString: 0
+		lineageTag: 172fc03f-5012-4ffb-98c8-2ae30d49de26
+		summarizeBy: sum
+		sourceColumn: Tickets_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ticket Price'
+		dataType: int64
+		formatString: 0
+		lineageTag: 34335379-1731-4bf4-ae2a-8078197531d0
+		summarizeBy: sum
+		sourceColumn: Ticket Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Amount'
+		dataType: int64
+		formatString: 0
+		lineageTag: 51847f6a-211d-43b3-a11b-e938735b1eae
+		summarizeBy: sum
+		sourceColumn: Total Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_Platform
+		dataType: string
+		lineageTag: e5f424f8-cfb4-40f0-82b1-9a37836f40ae
+		summarizeBy: none
+		sourceColumn: Booking_Platform
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment_Method
+		dataType: string
+		lineageTag: 475737a9-a0f7-4dc5-9fea-eafc7879da8c
+		summarizeBy: none
+		sourceColumn: Payment_Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: string
+		lineageTag: c0ffdb06-fd5f-4bb3-8271-5c4625d72b76
+		summarizeBy: none
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ticket_Bookings = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\chintuyadav\Downloads\Cinema_Theater_Management_Workbook.xlsx"), null, true),
+				    Ticket_Bookings_Sheet = Source{[Item="Ticket_Bookings",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Ticket_Bookings_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Booking_ID", Int64.Type}, {"Customer_ID", Int64.Type}, {"Movie_ID", Int64.Type}, {"Theater_ID", Int64.Type}, {"Show_ID", Int64.Type}, {"Booking_Date", type date}, {"Tickets_Count", Int64.Type}, {"Ticket_Price", Int64.Type}, {"Total_Amount", Int64.Type}, {"Booking_Platform", type text}, {"Payment_Method", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type"),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Added Conditional Column" = Table.AddColumn(#"Removed Blank Rows", "Revenue", each if [Total_Amount] > 1000 then "High" else if [Total_Amount] < 1000 then "Low" else null),
+				    #"Renamed Columns" = Table.RenameColumns(#"Added Conditional Column",{{"Total_Amount", "Total Amount"}, {"Ticket_Price", "Ticket Price"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

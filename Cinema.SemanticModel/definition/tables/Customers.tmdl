@@ -1,0 +1,66 @@
+table Customers
+	lineageTag: 26b38c29-3b68-4c4a-bec6-bc6a0f393714
+
+	measure 'Total Customers' = DISTINCTCOUNT(Customers[Customer_ID])
+		formatString: 0
+		lineageTag: ea87c4d3-8eea-45db-a59e-ff765e27d7a3
+
+	column Customer_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: d81be2aa-bb13-4f6b-ae16-6ef9b14aab75
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Name
+		dataType: string
+		lineageTag: 9272ddfa-8960-4623-854a-34316e420731
+		summarizeBy: none
+		sourceColumn: Customer_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 21dedd33-cfb7-4c5e-bf6e-7ce413859a41
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 529c9192-0990-4e44-804f-8991b545cf78
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 1cceee67-c1dd-482b-a586-718196c51160
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\chintuyadav\Downloads\Cinema_Theater_Management_Workbook.xlsx"), null, true),
+				    Customers_Sheet = Source{[Item="Customers",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Customers_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Customer_ID", Int64.Type}, {"Customer_Name", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"City", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type"),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Removed Blank Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

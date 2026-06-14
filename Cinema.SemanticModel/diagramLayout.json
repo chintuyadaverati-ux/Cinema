@@ -1,0 +1,112 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 306.66667090521918
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 432.44800130896965,
+            "y": 765.685748795016
+          },
+          "nodeIndex": "Customers",
+          "nodeLineageTag": "26b38c29-3b68-4c4a-bec6-bc6a0f393714",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 30.333333333333343,
+            "y": 418.463257974751
+          },
+          "nodeIndex": "Food_Sales",
+          "nodeLineageTag": "5de65a6c-354d-4c3f-bd18-b07ba390191f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 84.748940390992743,
+            "y": 0
+          },
+          "nodeIndex": "Movies",
+          "nodeLineageTag": "d6a19ba5-fb36-464a-bc1d-74418ee6947b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 758.35668944615361,
+            "y": 0
+          },
+          "nodeIndex": "Shows",
+          "nodeLineageTag": "0c9d06ef-135d-4a82-8d84-af6bba91693d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 881.20632257842362,
+            "y": 446.6794169986623
+          },
+          "nodeIndex": "Theaters",
+          "nodeLineageTag": "ba97bfb5-f614-45eb-a383-05d56566110c",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 440.78988533921495,
+            "y": 382.51427956777559
+          },
+          "nodeIndex": "Ticket_Bookings",
+          "nodeLineageTag": "f5af9b97-294d-4683-be43-14e152683aeb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1134.8729892450904,
+            "y": 382.842874397508
+          },
+          "nodeIndex": "Calendar",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 72,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

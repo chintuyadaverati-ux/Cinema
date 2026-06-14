@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU05",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Tidal6317573609470635.json",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU05",
+          "path": "BaseThemes/CY26SU05.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "BIG_CITY7402051429812886.jpg",
+          "path": "BIG_CITY7402051429812886.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "build5563771815871162.webp",
+          "path": "build5563771815871162.webp",
+          "type": "Image"
+        },
+        {
+          "name": "cinema-ticket-icon-internet4876051796153895.jpg",
+          "path": "cinema-ticket-icon-internet4876051796153895.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "customer-group-icon6445766789037981.jpg",
+          "path": "customer-group-icon6445766789037981.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "download_552905602641672407.jpg",
+          "path": "download_552905602641672407.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_2026-06-04_1152195674240482207055.png",
+          "path": "Screenshot_2026-06-04_1152195674240482207055.png",
+          "type": "Image"
+        },
+        {
+          "name": "Screenshot_2026-06-04_1155557539466562784636.png",
+          "path": "Screenshot_2026-06-04_1155557539466562784636.png",
+          "type": "Image"
+        },
+        {
+          "name": "Tidal6317573609470635.json",
+          "path": "Tidal6317573609470635.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "TOTAL9499750272683009.jpg",
+          "path": "TOTAL9499750272683009.jpg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

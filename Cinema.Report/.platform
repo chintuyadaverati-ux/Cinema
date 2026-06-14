@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Cinema"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "88976c31-2058-47c0-b6f7-9a7a3df75599"
+  }
+}

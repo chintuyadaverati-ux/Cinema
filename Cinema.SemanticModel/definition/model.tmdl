@@ -1,0 +1,27 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Customers","Food_Sales","Shows","Movies","Theaters","Ticket_Bookings"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Customers
+ref table Food_Sales
+ref table Shows
+ref table Movies
+ref table Theaters
+ref table Ticket_Bookings
+ref table DateTableTemplate_4798fada-7df4-4cd0-972c-c03e389335b4
+ref table LocalDateTable_35576543-5273-46c8-96c6-c9f9ea04cc89
+ref table Calendar
+ref table LocalDateTable_2ca91b0d-a4bd-4ba6-a24a-73b63bdf52c4
+
+ref cultureInfo en-IN
+

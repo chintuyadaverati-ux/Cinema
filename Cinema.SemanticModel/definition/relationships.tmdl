@@ -1,0 +1,30 @@
+relationship 23aabef9-d775-4d05-8a34-6b3b3bd7940a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Ticket_Bookings.Booking_Date
+	toColumn: LocalDateTable_35576543-5273-46c8-96c6-c9f9ea04cc89.Date
+
+relationship AutoDetected_bd29c1d2-f609-4cb8-a8b0-2a89a7dc8346
+	fromColumn: Ticket_Bookings.Customer_ID
+	toColumn: Customers.Customer_ID
+
+relationship AutoDetected_342ce678-3076-4123-a317-29155051ade4
+	fromColumn: Food_Sales.Booking_ID
+	toColumn: Ticket_Bookings.Booking_ID
+
+relationship AutoDetected_eae417e3-18a3-4ac7-ae38-71d407875884
+	fromColumn: Ticket_Bookings.Show_ID
+	toColumn: Shows.Show_ID
+
+relationship a8acd016-211b-7c8d-f524-c4ea4ea15086
+	fromColumn: Ticket_Bookings.Movie_ID
+	toColumn: Movies.Movie_ID
+
+relationship fa596b31-0cbe-7e8e-90c3-414ff8d6360a
+	fromColumn: Ticket_Bookings.Theater_ID
+	toColumn: Theaters.Theater_ID
+
+relationship c1523da0-f207-4eec-bcb4-02ac00c2d12e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_2ca91b0d-a4bd-4ba6-a24a-73b63bdf52c4.Date
+

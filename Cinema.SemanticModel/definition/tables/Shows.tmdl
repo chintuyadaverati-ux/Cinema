@@ -1,0 +1,82 @@
+table Shows
+	lineageTag: 0c9d06ef-135d-4a82-8d84-af6bba91693d
+
+	measure 'Occupancy Rate' =
+			DIVIDE(SUM(Ticket_Bookings[Tickets_Count]),
+			    SUM(Shows[Seats_Available]), 0)
+		lineageTag: 02b6fe1d-ec81-4352-8f97-94afd600c683
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Show_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 90e1828b-47f6-4b48-8ae9-5ffafa17184e
+		summarizeBy: none
+		sourceColumn: Show_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Movie_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 71d5c5c0-d892-4518-b999-682a3cac1791
+		summarizeBy: none
+		sourceColumn: Movie_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Theater_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 48f0a153-0271-4477-a682-911a78eadd25
+		summarizeBy: none
+		sourceColumn: Theater_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Show_Time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 9b081d94-5bb5-4545-abc7-971152f3e6c8
+		summarizeBy: none
+		sourceColumn: Show_Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Screen_Type
+		dataType: string
+		lineageTag: 0a578579-9873-40c4-aa95-b1ca62d66a9a
+		summarizeBy: none
+		sourceColumn: Screen_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Seats_Available
+		dataType: int64
+		formatString: 0
+		lineageTag: 0173dc29-f330-4ecf-b8be-a0796530ec6f
+		summarizeBy: none
+		sourceColumn: Seats_Available
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Shows = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\chintuyadav\Downloads\Cinema_Theater_Management_Workbook.xlsx"), null, true),
+				    Shows_Sheet = Source{[Item="Shows",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Shows_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Show_ID", Int64.Type}, {"Movie_ID", Int64.Type}, {"Theater_ID", Int64.Type}, {"Show_Time", type time}, {"Screen_Type", type text}, {"Seats_Available", Int64.Type}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type"),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+				in
+				    #"Removed Blank Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
